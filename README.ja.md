@@ -2,8 +2,6 @@
 
 # C# Tools
 
-[![GitHub Actions](../../actions/workflows/test.yml/badge.svg)](../../actions)
-
 C#ツール集
 
 ## ライセンス
