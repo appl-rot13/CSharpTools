@@ -1,6 +1,6 @@
 [English](README.md) | [日本語](README.ja.md)
 
-# List Hashes
+# Hash Files
 
 A tool to list hash values of all files in the directory.
 
