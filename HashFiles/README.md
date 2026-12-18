@@ -2,7 +2,7 @@
 
 # Hash Files
 
-A tool to list hash values of all files in the directory.
+A tool to list the hash values of all files in a directory.
 
 ## Usage
 

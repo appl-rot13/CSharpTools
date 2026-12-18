@@ -1,32 +1,29 @@
-﻿
+﻿using HashFiles.Utilities.Extensions;
+using System.Security.Cryptography;
+
 var targetDirPath = AppContext.BaseDirectory;
 var outputFilePath = "HashList.txt";
 
 var ret = Directory.EnumerateFiles(targetDirPath, "*", SearchOption.AllDirectories).AsParallel()
-    .Select(filePath => (filePath, ToHexString(ComputeHash(filePath)))).OrderBy(t => t.filePath);
+    .Select(filePath => (filePath, ComputeHash(filePath).ToHexStringLower()))
+    .OrderBy(t => t.filePath, StringComparer.Ordinal);
 
 using (var stream = new FileStream(outputFilePath, FileMode.Create, FileAccess.Write, FileShare.Read))
 using (var writer = new StreamWriter(stream))
 {
-    foreach (var (filePath, hashString) in ret)
+    foreach (var (filePath, hash) in ret)
     {
-        writer.WriteLine($"{hashString} \"{filePath}\"");
+        writer.WriteLine($"{hash} \"{filePath}\"");
     }
 }
 
 return;
 
-byte[] ComputeHash(string filePath)
+static byte[] ComputeHash(string filePath)
 {
     using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-    using (var hashAlgorithm = System.Security.Cryptography.SHA1.Create())
+    using (var hashAlgorithm = SHA1.Create())
     {
         return hashAlgorithm.ComputeHash(stream);
     }
-}
-
-string ToHexString(byte[] bytes)
-{
-    //return BitConverter.ToString(bytes).Replace("-", string.Empty).ToLower();
-    return Convert.ToHexString(bytes).ToLower();
 }
